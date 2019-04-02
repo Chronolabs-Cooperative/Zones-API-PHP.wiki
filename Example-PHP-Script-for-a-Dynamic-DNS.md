@@ -23,8 +23,8 @@ This is an example script for running a Dynamic DNS on the Zones API; you have t
     
     
         define('API_URL', 'http://zones.vps-a.snails.email');
-        define('API_USERNAME', 'zoneapi-username');
-        define('API_PASSWORD', 'zoneapi-password');
+        define('API_USERNAME', 'zonesapi-username');
+        define('API_PASSWORD', 'zonesapi-password');
         define('API_DOMAIN', 'snails.email');
         define('API_SUBDOMAIN', 'marrickville.snails.email');
         define('API_AUTHKEY', '%apiurl/v1/authkey.api');
@@ -102,68 +102,74 @@ This is an example script for running a Dynamic DNS on the Zones API; you have t
             }
         }
         
-        $ips = json_decode(getURIData(API_MYIPADDY));
-        $authkey = json_decode(getURLDATA(str_replace('%apiiurl', API_URL, API_AUTHKEY)));
-        $domains = json_decode(getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], API_DOMAINKEYS))));
+        $ips = json_decode(getURIData(API_MYIPADDY), true);
+        $authkey = json_decode(getURIData(str_replace('%apiurl', API_URL, API_AUTHKEY), 25, 25, array('username' => API_USERNAME, 'password' => API_PASSWORD, 'format' => 'json')), true);
+        $domains = json_decode(getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], API_DOMAINKEYS))), true);
         
-        foreach($domains as $domain) {
-            if ($domain['name'] == API_DOMAIN || $domain['master'] == API_DOMAIN) {
-                if (!defined("API_DOMAINKEY"))
-                    define("API_DOMAINKEY", $domain['domainkey']);
+        if (isset($domains['domains']) && is_array($domains['domains']))
+            foreach($domains['domains'] as $domain) {
+                if ($domain['name'] == API_DOMAIN || $domain['master'] == API_DOMAIN) {
+                    if (!defined("API_DOMAINKEY"))
+                        define("API_DOMAINKEY", $domain['domainkey']);
+                }
             }
-        }
         
         if (defined("API_DOMAINKEY")) {
-            $records = json_decode(getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%domainkey', API_DOMAINKEY, API_DNSRECORDS)))));
-            foreach($records as $record) {
-                if (isset($ips['ipv4'][0]['ip']['address']) && !empty($ips['ipv4'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv4TYPE) {
-                    define("API_IPv4RECORDKEY", $record['recordkey']);
-                    if ($record['content'] != $ips['ipv4'][0]['ip']['address'])
-                        define("API_IPv4ACTION", 'EDIT');
-                    elseif ($record['content'] == $ips['ipv4'][0]['ip']['address'])
-                        define("API_IPv4ACTION", 'NONE');
-                } elseif (!isset($ips['ipv4'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv4TYPE) {
-                    define("API_IPv4ACTION", 'DELETE');
+            $records = json_decode(getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%domainkey', API_DOMAINKEY, API_DNSRECORDS)))), true);
+            if (isset($records['zones']) && is_array($records['zones']))
+                foreach($records['zones'] as $record) {
+                    if (isset($ips['ipv4'][0]['ip']['address']) && !empty($ips['ipv4'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv4TYPE) {
+                        define("API_IPv4RECORDKEY", $record['recordkey']);
+                        if ($record['content'] != $ips['ipv4'][0]['ip']['address'])
+                            define("API_IPv4ACTION", 'EDIT');
+                        elseif ($record['content'] == $ips['ipv4'][0]['ip']['address'])
+                            define("API_IPv4ACTION", 'NONE');
+                    } elseif (!isset($ips['ipv4'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv4TYPE) {
+                        define("API_IPv4ACTION", 'DELETE');
+                    }
+                    if (isset($ips['ipv6'][0]['ip']['address']) && !empty($ips['ipv6'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv6TYPE) {
+                        define("API_IPv6RECORDKEY", $record['recordkey']);
+                        if ($record['content'] != $ips['ipv6'][0]['ip']['address'])
+                            define("API_IPv6ACTION", 'EDIT');
+                        elseif ($record['content'] == $ips['ipv6'][0]['ip']['address'])
+                            define("API_IPv6ACTION", 'NONE');
+                    } elseif (!isset($ips['ipv6'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv6TYPE) {
+                        define("API_IPv6ACTION", 'DELETE');
+                    }
                 }
-                if (isset($ips['ipv6'][0]['ip']['address']) && !empty($ips['ipv6'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv6TYPE) {
-                    define("API_IPv6RECORDKEY", $record['recordkey']);
-                    if ($record['content'] != $ips['ipv6'][0]['ip']['address'])
-                        define("API_IPv6ACTION", 'EDIT');
-                    elseif ($record['content'] == $ips['ipv6'][0]['ip']['address'])
-                        define("API_IPv6ACTION", 'NONE');
-                } elseif (!isset($ips['ipv6'][0]['ip']['address']) && $record['name'] == API_SUBDOMAIN && $record['type'] == API_IPv6TYPE) {
-                    define("API_IPv6ACTION", 'DELETE');
-                }
-            }
             if (isset($ips['ipv4'][0]['ip']['address']) && !empty($ips['ipv4'][0]['ip']['address']) && !defined("API_IPv4ACTION"))
-                defined("API_IPv4ACTION", 'ADD');
+                define("API_IPv4ACTION", 'ADD');
             if (isset($ips['ipv6'][0]['ip']['address']) && !empty($ips['ipv6'][0]['ip']['address']) && !defined("API_IPv6ACTION"))
-                defined("API_IPv6ACTION", 'ADD');
+                define("API_IPv6ACTION", 'ADD');
         }
         
-        if (defined("API_IPv4ACTION"))
+        if (defined("API_IPv4ACTION")) {
+            echo "\n\nIPv4 " . API_IPv4ACTION . ": " . $ips['ipv4'][0]['ip']['address'];
             switch (API_IPv4ACTION) {
                 case 'ADD':
-                    @getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], API_ADDRECORD)), 25, 25, array('domain' => API_DOMAINKEY, 'type' => API_IPv4TYPE, 'name' => API_SUBDOMAIN, 'content'=>$ips['ipv4'][0]['ip']['address'], 'ttl' => 6000, 'prio' => 5, 'format' => 'json'));
+                    @getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], API_ADDRECORD)), 25, 25, array('domain' => API_DOMAINKEY, 'type' => API_IPv4TYPE, 'name' => API_SUBDOMAIN, 'content'=>$ips['ipv4'][0]['ip']['address'], 'ttl' => 6000, 'prio' => 5, 'format' => 'json'));
                     break;
                 case 'EDIT':
-                    @getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv4RECORDKEY, API_EDITRECORD))), 25, 25, array('content'=>$ips['ipv4'][0]['ip']['address']));
+                    @getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv4RECORDKEY, API_EDITRECORD))), 25, 25, array('content'=>$ips['ipv4'][0]['ip']['address']));
                     break;
                 case 'DELETE':
-                    @getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv4RECORDKEY, API_DELETERECORD))));
+                    @getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv4RECORDKEY, API_DELETERECORD))));
                     break;
             }
-        
-        if (defined("API_IPv6ACTION"))
-            switch (API_IPv6ACTION) {
-                case 'ADD':
-                    @getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], API_ADDRECORD)), 25, 25, array('domain' => API_DOMAINKEY, 'type' => API_IPv6TYPE, 'name' => API_SUBDOMAIN, 'content'=>$ips['IPv6'][0]['ip']['address'], 'ttl' => 6000, 'prio' => 5, 'format' => 'json'));
-                    break;
-                case 'EDIT':
-                    @getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv6RECORDKEY, API_EDITRECORD))), 25, 25, array('content'=>$ips['IPv6'][0]['ip']['address']));
-                    break;
-                case 'DELETE':
-                    @getURLDATA(str_replace('%apiiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv6RECORDKEY, API_DELETERECORD))));
-                    break;
         }
         
+        if (defined("API_IPv6ACTION")) {
+            echo "\n\nIPv6" . API_IPv4ACTION . ": " . $ips['ipv6'][0]['ip']['address'];
+            switch (API_IPv6ACTION) {
+                case 'ADD':
+                    @getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], API_ADDRECORD)), 25, 25, array('domain' => API_DOMAINKEY, 'type' => API_IPv6TYPE, 'name' => API_SUBDOMAIN, 'content'=>$ips['IPv6'][0]['ip']['address'], 'ttl' => 6000, 'prio' => 5, 'format' => 'json'));
+                    break;
+                case 'EDIT':
+                    @getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv6RECORDKEY, API_EDITRECORD))), 25, 25, array('content'=>$ips['IPv6'][0]['ip']['address']));
+                    break;
+                case 'DELETE':
+                    @getURIData(str_replace('%apiurl', API_URL, str_replace('%authkey', $authkey['authkey'], str_replace('%recordkey', API_IPv6RECORDKEY, API_DELETERECORD))));
+                    break;
+            }
+        }
+        ?>
