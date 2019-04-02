@@ -1,4 +1,4 @@
-This is an example script for running a Dynamic DNS on the Zones API; you have to alter the following constants below to your zones api settings: ** API_URL, API_USERNAME, API_PASSWORD, API_DOMAIN, API_SUBDOMAIN.**
+This is an example script for running a Dynamic DNS on the Zones API; you have to alter the following constants below to your zones api settings: API_URL, API_USERNAME, API_PASSWORD, API_DOMAIN, API_SUBDOMAIN.
 
     <?php
     /**
