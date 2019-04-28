@@ -30,8 +30,8 @@ This is an example script for running a Dynamic DNS on the Zones API; you have t
         define('API_AUTHKEY', '%apiurl/v1/authkey.api');
         define('API_DOMAINKEYS', '%apiurl/v1/%authkey/domains/json.api');
         define('API_DNSRECORDS', '%apiurl/v1/%authkey/%domainkey/zones/json.api');
-        define('API_EDITRECORD', '%apiurl/v1/%authkey/%recordkey/edit/zones/json.api');
-        define('API_DELETERECORD', '%apiurl/v1/%authkey/%recordkey/delete/zones/json.api');
+        define('API_EDITRECORD', '%apiurl/v1/%authkey/%recordkey/edit/zone/json.api');
+        define('API_DELETERECORD', '%apiurl/v1/%authkey/%recordkey/delete/zone/json.api');
         define('API_ADDRECORD', '%apiurl/v1/%authkey/zones.api');
         define('API_MYIPADDY', 'https://vcf5.sourceforge.io/myip/index.php?version=1&mode=allmyip&format=json');
         define('API_IPv4TYPE', 'A');
