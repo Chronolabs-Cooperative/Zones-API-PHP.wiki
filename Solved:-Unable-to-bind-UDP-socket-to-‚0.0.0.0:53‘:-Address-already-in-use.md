@@ -13,6 +13,7 @@
 **Solving**: 
 
 `$ systemctl stop systemd-resolved.service`
+
 `$ systemctl disable systemd-resolved.service`
 
 The other thing to do is edit /etc/powerdns/pdns.conf and change the binding port of IPv4 from 0.0.0.0 to 127.0.0.1 as well as the binding port of IPv6 from :: to ::1
