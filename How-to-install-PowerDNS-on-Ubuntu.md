@@ -12,7 +12,7 @@ You can do it with the following command:
 Next, remove the default resolv.conf file and create new one with the following command:
 
     rm /etc/resolv.conf
-    echo "nameserver 172.104.161.158\nnameserver 172.104.168.45\nnameserver 212.71.246.64\nnameserver 139.162.149.250\nnameserver 139.162.149.250\nnameserver 139.162.169.53\nnameserver 139.162.132.105\nnameserver 139.162.170.219\nnameserver 172.105.65.88\nnameserver 8.8.8.8\nnameserver 8.8.4.4\n" > /etc/resolv.conf
+    echo "nameserver 172.104.161.158\nnameserver 8.8.8.8" > /etc/resolv.conf
 
 Now, install PowerDNS with the following command:
 
