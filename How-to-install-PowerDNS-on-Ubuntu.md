@@ -17,6 +17,7 @@ Next, remove the default resolv.conf file and create new one with the following 
 Now, install PowerDNS with the following command:
 
     apt-get install pdns-server pdns-backend-mysql -y
+    rm /etc/powerdns/pdns.d/bind.conf
 
 During the installation, you will be asked whether to configure the PowerDNS database with dbconfig-common. Select No and press Enter to continue the installation.
 
