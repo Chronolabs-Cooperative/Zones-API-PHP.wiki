@@ -39,6 +39,10 @@ Save and close the file. Then, restart PowerDNS service to apply the changes:
 
     systemctl restart pdns
 
+Then, executing this will start PowerDNS service on boot:
+
+    systemctl enable pdns
+
 You can also check the status of PowerDNS with the following command:
 
     systemctl status pdns
