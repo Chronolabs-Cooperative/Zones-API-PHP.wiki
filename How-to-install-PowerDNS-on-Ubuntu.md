@@ -25,7 +25,7 @@ Next, you will need to configure PowerDNS to use MySQL. You can do it by editing
 
     nano /etc/powerdns/pdns.d/pdns.local.gmysql.conf
 
-Make the following changes:
+Make the following changes (For more information see: https://doc.powerdns.com/authoritative/backends/generic-mysql.html):
 
     launch+=gmysql
     gmysql-host=localhost
