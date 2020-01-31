@@ -22,6 +22,9 @@ Now, install PowerDNS with the following command:
     apt install libcurl4-openssl-dev libyaml-cpp-dev autoconf automake ragel bison flex g++ libboost-all-dev libtool make pkg-config libssl-dev virtualenv libyaml-cpp-dev libcurl4 gawk libsodium-dev default-libmysqlclient-dev libsystemd0 libsystemd-dev libmaxminddb-dev libmaxminddb0 libgeoip1 libgeoip-dev -y
     autoreconf -vi
     ./configure --with-modules="gmysql geoip" --with-libsodium --enable-systemd --disable-lua-records
+    cd ./pdns
+    rm lua*
+    cd ../
     make
     make install
  
