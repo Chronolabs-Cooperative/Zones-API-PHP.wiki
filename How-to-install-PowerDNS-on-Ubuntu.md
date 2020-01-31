@@ -19,12 +19,12 @@ Now, install PowerDNS with the following command:
     cd /var
     git clone https://github.com/PowerDNS/pdns.git
     cd pdns
-    apt install libcurl4-openssl-dev libyaml-cpp-dev autoconf automake ragel bison flex g++ libboost-all-dev libtool make pkg-config libssl-dev virtualenv libyaml-cpp-dev libcurl4 gawk libsodium-dev default-libmysqlclient-dev libsystemd0 libsystemd-dev libmaxminddb-dev libmaxminddb0 libgeoip1 libgeoip-dev -y
+    apt install libcurl4-openssl-dev libyaml-cpp-dev autoconf automake ragel bison flex g++ libboost-all-dev libtool make pkg-config libssl-dev virtualenv libyaml-cpp-dev libcurl4 gawk libsodium-dev default-libmysqlclient-dev libsystemd0 libsystemd-dev libmaxminddb-dev libmaxminddb0 libgeoip1 libgeoip-dev luajit lua-yaml-dev libtolua-dev lua5.3 lua-yaml-dev libluajit-5.1-dev-y
     cd ./pdns
     rm lua*
     cd ../
     autoreconf -vi
-    ./configure --with-modules="gmysql geoip" --with-libsodium --enable-systemd --disable-lua-records
+    ./configure --with-modules="gmysql geoip" --with-libsodium --enable-systemd --disable-lua-records --with-lua=5.3
     make install
  
 During the installation, you will be asked whether to configure the PowerDNS database with dbconfig-common. Select No and press Enter to continue the installation.
