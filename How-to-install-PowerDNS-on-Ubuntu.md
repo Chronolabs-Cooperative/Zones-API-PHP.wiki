@@ -24,7 +24,7 @@ Now, install PowerDNS with the following command:
     rm lua*
     cd ../
     autoreconf -vi
-    ./configure --with-modules="gmysql geoip" --with-libsodium --enable-systemd --disable-lua-records --with-lua=5.3
+    ./configure --with-modules="gmysql geoip" --with-libsodium --enable-systemd --disable-lua-records --disable-lua-auth --enable-tools
     make install
  
 During the installation, you will be asked whether to configure the PowerDNS database with dbconfig-common. Select No and press Enter to continue the installation.
