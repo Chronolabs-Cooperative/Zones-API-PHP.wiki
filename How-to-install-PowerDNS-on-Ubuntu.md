@@ -25,7 +25,6 @@ Now, install PowerDNS with the following command:
     cd ../
     autoreconf -vi
     ./configure --with-modules="gmysql geoip" --with-libsodium --enable-systemd --disable-lua-records
-    make
     make install
  
 During the installation, you will be asked whether to configure the PowerDNS database with dbconfig-common. Select No and press Enter to continue the installation.
