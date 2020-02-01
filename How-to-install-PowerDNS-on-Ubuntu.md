@@ -17,8 +17,7 @@ Next, remove the default resolv.conf file and create new one with the following 
 Now, install PowerDNS with the following command:
 
     # Add the PowerDNS repo back into sources:
-    sudo vi /etc/apt/sources.list.d/pdns.list
-    deb [arch=amd64] http://repo.powerdns.com/ubuntu bionic-auth-41 main
+    sudo echo "deb [arch=amd64] http://repo.powerdns.com/ubuntu bionic-auth-41 main" > /etc/apt/sources.list.d/pdns.list
     sudo curl https://repo.powerdns.com/FD380FBB-pub.asc | sudo apt-key add -
     sudo apt-get update
     sudo apt-get install pdns-server pdns-backend-mysql
