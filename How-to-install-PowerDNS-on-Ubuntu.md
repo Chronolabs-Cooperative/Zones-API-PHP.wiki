@@ -6,13 +6,13 @@ First, you will need to disable systemd-resolve in order to PowerDNS work proper
 
 You can do it with the following command:
 
-    systemctl disable systemd-resolved
-    systemctl stop systemd-resolved
+    sudo systemctl disable systemd-resolved
+    sudo systemctl stop systemd-resolved
 
 Next, remove the default resolv.conf file and create new one with the following command:
 
-    rm /etc/resolv.conf
-    echo "nameserver 8.8.8.8" > /etc/resolv.conf
+    sudo rm /etc/resolv.conf
+    sudo echo "nameserver 8.8.8.8" > /etc/resolv.conf
 
 Now, install PowerDNS with the following command:
 
@@ -25,7 +25,7 @@ Now, install PowerDNS with the following command:
 
 Next, you will need to configure PowerDNS to use MySQL. You can do it by editing PowerDNS configuration file this is too point to your Zone API PHP Database:
 
-    nano /etc/powerdns/pdns.d/pdns.local.gmysql.conf
+    sudo nano /etc/powerdns/pdns.d/pdns.local.gmysql.conf
 
 Make the following changes (For more information see: https://doc.powerdns.com/authoritative/backends/generic-mysql.html):
 
@@ -39,15 +39,15 @@ Make the following changes (For more information see: https://doc.powerdns.com/a
 
 Save and close the file. Then, restart PowerDNS service to apply the changes:
 
-    systemctl restart pdns
+    sudo systemctl restart pdns
 
 Then, executing this will start PowerDNS service on boot:
 
-    systemctl enable pdns
+    sudo systemctl enable pdns
 
 You can also check the status of PowerDNS with the following command:
 
-    systemctl status pdns
+    sudo systemctl status pdns
 
 You should see the following output:
 
